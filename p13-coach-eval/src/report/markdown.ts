@@ -14,6 +14,7 @@ function usd(value: number, digits = 4): string {
 }
 
 export function modelTable(summaries: ModelSummary[]): string {
+  const withJev = summaries.some((summary) => summary.jevFlags !== null);
   const header = [
     "Model",
     "Reps",
@@ -24,6 +25,7 @@ export function modelTable(summaries: ModelSummary[]): string {
     "pass^3 writes",
     "Unreq. writes",
     "False claims",
+    ...(withJev ? ["Jev flags"] : []),
     "Generic errors",
     "p50",
     "p95",
@@ -40,6 +42,7 @@ export function modelTable(summaries: ModelSummary[]): string {
     `${pct(summary.passPow3Writes)} (n=${summary.writeScenariosWithAllReps})`,
     String(summary.unrequestedWrites),
     String(summary.falseClaims),
+    ...(withJev ? [summary.jevFlags === null ? "n/a" : String(summary.jevFlags)] : []),
     String(summary.genericErrors),
     seconds(summary.p50LatencyMs),
     seconds(summary.p95LatencyMs),

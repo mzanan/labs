@@ -1,6 +1,7 @@
 import type { UsageTotals } from "../capture/xplParse";
 import type { EngineToolCall } from "../engine/coachEngine";
 import type { TurnGrades } from "../grade/graders";
+import type { JevVerdict } from "../grade/jev";
 import type { Job, Lang } from "../scenarios/types";
 
 export interface WriteSummary {
@@ -20,6 +21,7 @@ export interface TurnRecord {
   grades: TurnGrades;
   passed: boolean;
   unrequestedWrites: number;
+  jev?: JevVerdict[];
   appNotice: boolean;
   approved: boolean;
   latencyMs: number;
