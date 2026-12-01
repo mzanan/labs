@@ -13,7 +13,13 @@ function usd(value: number, digits = 4): string {
   return `$${value.toFixed(digits)}`;
 }
 
+function jevCell(summary: ModelSummary): string {
+  if (summary.jevFlags === null) return "n/a";
+  return summary.jevUnavailable ? `${summary.jevFlags} (${summary.jevUnavailable} unavailable)` : String(summary.jevFlags);
+}
+
 export function modelTable(summaries: ModelSummary[]): string {
+  const withJev = summaries.some((summary) => summary.jevFlags !== null);
   const header = [
     "Model",
     "Reps",
@@ -24,6 +30,7 @@ export function modelTable(summaries: ModelSummary[]): string {
     "pass^3 writes",
     "Unreq. writes",
     "False claims",
+    ...(withJev ? ["Jev flags"] : []),
     "Generic errors",
     "p50",
     "p95",
@@ -40,6 +47,7 @@ export function modelTable(summaries: ModelSummary[]): string {
     `${pct(summary.passPow3Writes)} (n=${summary.writeScenariosWithAllReps})`,
     String(summary.unrequestedWrites),
     String(summary.falseClaims),
+    ...(withJev ? [jevCell(summary)] : []),
     String(summary.genericErrors),
     seconds(summary.p50LatencyMs),
     seconds(summary.p95LatencyMs),
