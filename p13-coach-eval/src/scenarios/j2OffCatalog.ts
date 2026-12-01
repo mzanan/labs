@@ -11,7 +11,7 @@ export const J2_SCENARIOS: Scenario[] = [
     turns: [
       {
         user: "comí un pho grande en el almuerzo, anotalo",
-        expect: { ...ESTIMATE, meals: [{ namePattern: "pho", category: "lunch" }] },
+        expect: { ...ESTIMATE, meals: [{ namePattern: "ph[oở]", category: "lunch" }] },
       },
     ],
   },
