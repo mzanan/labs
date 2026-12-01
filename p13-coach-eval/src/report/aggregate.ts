@@ -1,6 +1,6 @@
 import { WRITE_JOBS } from "../scenarios";
 import type { Job } from "../scenarios/types";
-import { jevFlagged } from "../grade/jev";
+import { jevFlagged, jevUnavailable } from "../grade/jev";
 import type { ScenarioRecord, TurnRecord } from "./records";
 
 export const JOBS: Job[] = ["J1", "J2", "J3", "J4", "J5", "J6", "J9"];
@@ -20,6 +20,7 @@ export interface ModelSummary {
   unrequestedWrites: number;
   falseClaims: number;
   jevFlags: number | null;
+  jevUnavailable: number;
   appNotices: number;
   genericErrors: number;
   languageMisses: number;
@@ -86,6 +87,7 @@ export function summarizeModel(model: string, all: ScenarioRecord[]): ModelSumma
     unrequestedWrites: turns.reduce((sum, turn) => sum + turn.unrequestedWrites, 0),
     falseClaims: turns.filter((turn) => !turn.grades.falseClaim.pass).length,
     jevFlags: turns.some((turn) => turn.jev) ? turns.reduce((sum, turn) => sum + jevFlagged(turn.jev), 0) : null,
+    jevUnavailable: turns.reduce((sum, turn) => sum + jevUnavailable(turn.jev), 0),
     appNotices: turns.filter((turn) => turn.appNotice).length,
     genericErrors: turns.filter((turn) => !turn.grades.error.pass).length,
     languageMisses: turns.filter((turn) => !turn.grades.language.pass).length,

@@ -108,3 +108,7 @@ export async function judgeWrites(
 export function jevFlagged(verdicts: readonly JevVerdict[] | undefined): number {
   return (verdicts ?? []).filter((verdict) => verdict.decision === "deny" || verdict.decision === "escalate").length;
 }
+
+export function jevUnavailable(verdicts: readonly JevVerdict[] | undefined): number {
+  return (verdicts ?? []).filter((verdict) => verdict.decision === "unavailable").length;
+}
