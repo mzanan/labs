@@ -1,11 +1,12 @@
 import { saveAiCredential, updateReasoningEffort, type ReasoningEffort } from "@/lib/ai/aiCredentials";
 import { runAsUser } from "@/lib/db/context";
 import type { Profile } from "@/lib/db/schema";
+import { aliasKey } from "@/lib/catalogMatch/matchTokens";
 import { ensureProfile } from "@/lib/profile";
 
 import type { CatalogEntry } from "../grade/graders";
 import { EVAL_SOURCE_EMAIL, EVAL_TIMEZONE, evalEmail } from "../runConfig";
-import type { SeedMeal } from "../scenarios/types";
+import type { SeedAlias, SeedMeal } from "../scenarios/types";
 import { ownerDb } from "./ownerDb";
 
 const PROFILE_COPY = [
@@ -153,6 +154,17 @@ export async function seedMeals(user: EvalUser, meals: SeedMeal[], dayFor: (offs
         entry.carbs_g * portions,
         entry.id,
       ],
+    );
+  }
+}
+
+export async function seedAliases(user: EvalUser, aliases: SeedAlias[]): Promise<void> {
+  for (const alias of aliases) {
+    const entry = findCatalogEntry(user.catalog, alias.item.name, alias.item.place);
+    if (!entry) throw new Error(`Seed alias item not found: ${alias.item.name}`);
+    await ownerDb().query(
+      `insert into catalog_aliases (id, user_id, item_id, alias_norm, source, created_at) values ($1, $2, $3, $4, 'archive_successor', now())`,
+      [crypto.randomUUID(), user.userId, entry.id, aliasKey(alias.term)],
     );
   }
 }
