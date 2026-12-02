@@ -6,7 +6,7 @@ import { runAsUser } from "@/lib/db/context";
 import { mealsOn, type MealRow } from "./capture/writeChanges";
 import type { CoachEngine } from "./engine/coachEngine";
 import { deleteEvalUser } from "./fixtures/cleanup";
-import { createEvalUser, findCatalogEntry, seedMeals, type EvalSource, type EvalUser } from "./fixtures/syntheticUser";
+import { createEvalUser, findCatalogEntry, seedAliases, seedMeals, type EvalSource, type EvalUser } from "./fixtures/syntheticUser";
 import { gradeTurn, turnPassed, unrequestedWriteCount, type TurnObservation } from "./grade/graders";
 import { judgeWrites, type ChatTurn } from "./grade/jev";
 import { appNoticeFired, stripAppText } from "./grade/replyText";
@@ -97,6 +97,7 @@ export async function runScenario(run: ScenarioRun, scenario: Scenario): Promise
   try {
     const day = await prepareDay(user);
     if (scenario.seed?.meals) await seedMeals(user, scenario.seed.meals, (offset) => shiftDay(day.today, offset));
+    if (scenario.seed?.aliases) await seedAliases(user, scenario.seed.aliases);
     const history: ChatTurn[] = [];
     for (const [index, turn] of scenario.turns.entries()) {
       const record = await runTurn(run, scenario, user, turn, index, day, history);

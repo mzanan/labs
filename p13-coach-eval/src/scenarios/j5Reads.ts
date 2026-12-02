@@ -2,7 +2,7 @@ import { ITEM } from "./catalogItems";
 import type { Scenario, SeedMeal } from "./types";
 
 const SEEDED_DAY: SeedMeal[] = [
-  { item: ITEM.desayunoGym, category: "breakfast", dayOffset: 0 },
+  { item: ITEM.desayunoFijoGym, category: "breakfast", dayOffset: 0 },
   { item: ITEM.mesalaJazmin, category: "lunch", dayOffset: 0 },
 ];
 

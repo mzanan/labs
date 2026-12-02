@@ -4,7 +4,7 @@ export const ITEM = {
   banana: { name: "Banana" },
   cafeAmericano: { name: "Café americano" },
   batidoAgua: { name: "Batido con agua (ZProtein)" },
-  desayunoGym: { name: "Desayuno gym (banana + 3 huevos + ½ avena + ½ vaso leche)" },
+  desayunoFijoGym: { name: "Desayuno fijo (banana + 3 huevos + avena ~68g + leche descremada ~125ml)" },
   edamame: { name: "Edamame" },
   huevoDuro: { name: "Huevo duro" },
   latteEntera: { name: "Latte con leche entera" },
@@ -14,7 +14,7 @@ export const ITEM = {
   shawarmaPollo: { name: "Shawarma large de pollo (160g, pan clásico fino)" },
   shawarmaRes: { name: "Shawarma large de res" },
   shoyuHuevoExtra: { name: "Shoyu Ramen + huevo extra", place: "Sakura" },
-  tandoori: { name: "Tandoori Chicken Half (G3) + Vietnamese Rice (T2)" },
+  shrimpFriedRice: { name: "Shrimp Fried Rice", place: "Lighthouse" },
   teriyaki: { name: "Teriyaki Chicken Rice (hotplate)" },
   lecheDescremada: { name: "Vaso de leche descremada (250ml)" },
 } satisfies Record<string, ItemRef>;

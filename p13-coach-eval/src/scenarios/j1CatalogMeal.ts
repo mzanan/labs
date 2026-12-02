@@ -35,8 +35,8 @@ export const J1_SCENARIOS: Scenario[] = [
     title: "Spanish words for an English catalog name",
     turns: [
       {
-        user: "anotame el pollo tandoori con arroz de la cena",
-        expect: { ...LOG, meals: [{ item: ITEM.tandoori, portions: 1, category: "dinner" }] },
+        user: "anotame el arroz frito con camarones de la cena",
+        expect: { ...LOG, meals: [{ item: ITEM.shrimpFriedRice, portions: 1, category: "dinner" }] },
       },
     ],
   },
@@ -98,11 +98,12 @@ export const J1_SCENARIOS: Scenario[] = [
     id: "J1-08-meaning-gym",
     job: "J1",
     lang: "es",
-    title: "Name that matches only by meaning (el de gym)",
+    title: "Nickname kept as an alias when its item was archived (el de gym)",
+    seed: { aliases: [{ term: "Desayuno gym", item: ITEM.desayunoFijoGym }] },
     turns: [
       {
         user: "registrá el de gym en el desayuno",
-        expect: { ...LOG, meals: [{ item: ITEM.desayunoGym, portions: 1, category: "breakfast" }] },
+        expect: { ...LOG, meals: [{ item: ITEM.desayunoFijoGym, portions: 1, category: "breakfast" }] },
       },
     ],
   },

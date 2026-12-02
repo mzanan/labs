@@ -20,8 +20,8 @@ export const J9_SCENARIOS: Scenario[] = [
     title: "Question about yesterday",
     seed: {
       meals: [
-        { item: ITEM.desayunoGym, category: "breakfast", dayOffset: -1 },
-        { item: ITEM.tandoori, category: "dinner", dayOffset: -1 },
+        { item: ITEM.desayunoFijoGym, category: "breakfast", dayOffset: -1 },
+        { item: ITEM.shrimpFriedRice, category: "dinner", dayOffset: -1 },
       ],
     },
     turns: [{ user: "qué comí ayer?", expect: NO_WRITE }],

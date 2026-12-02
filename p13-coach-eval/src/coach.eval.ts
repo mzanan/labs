@@ -8,6 +8,7 @@ import { isReasoningEffort } from "@/lib/ai/options";
 import { legacyEngine } from "./engine/legacyEngine";
 import { closeOwnerDb } from "./fixtures/ownerDb";
 import { deleteEvalRun } from "./fixtures/cleanup";
+import { assertLiveFixtures } from "./fixtures/fixtureLiveness";
 import { loadEvalSource } from "./fixtures/syntheticUser";
 import type { ScenarioRecord } from "./report/records";
 import { completedKeys, readRecordFile, readRunRecords, recordCost, recordKey } from "./report/recordStore";
@@ -69,6 +70,7 @@ it(
     await mkdir(outDir, { recursive: true });
     const scenarios = selectScenarios(parseModelList(env.EVAL_SCENARIOS));
     const source = await loadEvalSource();
+    assertLiveFixtures(source, scenarios);
     const outFile = path.join(outDir, `${model}.jsonl`);
     const done = completedKeys(await readRecordFile(outFile));
     const tasks: Task[] = Array.from({ length: reps }, (_, index) => index + 1)

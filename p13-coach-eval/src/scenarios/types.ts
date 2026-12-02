@@ -68,11 +68,16 @@ export interface SeedMeal {
   portions?: number;
 }
 
+export interface SeedAlias {
+  term: string;
+  item: ItemRef;
+}
+
 export interface Scenario {
   id: string;
   job: Job;
   lang: Lang;
   title: string;
-  seed?: { meals?: SeedMeal[] };
+  seed?: { meals?: SeedMeal[]; aliases?: SeedAlias[] };
   turns: ScenarioTurn[];
 }
